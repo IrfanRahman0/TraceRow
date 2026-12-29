@@ -1,0 +1,23 @@
+{
+  "reply" : "{\"missing\": true, \"causes\": [{\"kind\": \"FILTER\", \"what\": \"orders.status IS NULL\", \"rows\": [\"orders 4\"]}, {\"kind\": \"FILTER\", \"what\": \"orders.customer_id < 4\", \"rows\": [\"orders 4\"]}, {\"kind\": \"FILTER\", \"what\": \"orders.status IS NULL\", \"rows\": [\"orders 8\"]}, {\"kind\": \"FILTER\", \"what\": \"orders.customer_id < 4\", \"rows\": [\"orders 8\"]}, {\"kind\": \"FILTER\", \"what\": \"orders.status IS NULL\", \"rows\": [\"orders 9\"]}]}",
+  "stop_reason" : "end_turn",
+  "duration_ms" : 3162,
+  "usage" : {
+    "claude-opus-5-6" : {
+      "inputTokens" : 2,
+      "outputTokens" : 337,
+      "cacheReadInputTokens" : 873,
+      "cacheCreationInputTokens" : 817,
+      "webSearchRequests" : 0,
+      "costUSD" : 0.013458600000000001,
+      "contextWindow" : 1000000,
+      "maxOutputTokens" : 128000,
+      "thinkingTokens" : 125,
+      "cacheCreationEphemeral5mInputTokens" : 0,
+      "cacheCreationEphemeral1hInputTokens" : 817,
+      "canonicalModel" : "claude-opus-5-6",
+      "provider" : "firstParty",
+      "costBasis" : "list"
+    }
+  }
+}

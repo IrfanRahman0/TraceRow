@@ -1,0 +1,12 @@
+<configuration>
+  <!-- Only problems are logged, and never to the terminal program's normal output. -->
+  <appender name="PROBLEMS" class="ch.qos.logback.core.ConsoleAppender">
+    <target>System.err</target>
+    <encoder>
+      <pattern>%d{yyyy-MM-dd HH:mm:ss} %-5level %logger{20} - %msg%n</pattern>
+    </encoder>
+  </appender>
+  <root level="WARN">
+    <appender-ref ref="PROBLEMS"/>
+  </root>
+</configuration>

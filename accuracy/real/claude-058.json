@@ -1,0 +1,23 @@
+{
+  "reply" : "{\"missing\": false, \"causes\": []}",
+  "stop_reason" : "end_turn",
+  "duration_ms" : 973,
+  "usage" : {
+    "claude-opus-5-6" : {
+      "inputTokens" : 2,
+      "outputTokens" : 15,
+      "cacheReadInputTokens" : 873,
+      "cacheCreationInputTokens" : 786,
+      "webSearchRequests" : 0,
+      "costUSD" : 0.0067706,
+      "contextWindow" : 1000000,
+      "maxOutputTokens" : 128000,
+      "thinkingTokens" : 0,
+      "cacheCreationEphemeral5mInputTokens" : 0,
+      "cacheCreationEphemeral1hInputTokens" : 786,
+      "canonicalModel" : "claude-opus-5-6",
+      "provider" : "firstParty",
+      "costBasis" : "list"
+    }
+  }
+}

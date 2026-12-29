@@ -1,0 +1,23 @@
+{
+  "reply" : "{\"missing\": true, \"causes\": [{\"kind\": \"NO_MATCH\", \"what\": \"drivers\", \"rows\": [\"orders 8\", \"customers 6\"]}]}",
+  "stop_reason" : "end_turn",
+  "duration_ms" : 2420,
+  "usage" : {
+    "claude-opus-5-6" : {
+      "inputTokens" : 2,
+      "outputTokens" : 174,
+      "cacheReadInputTokens" : 873,
+      "cacheCreationInputTokens" : 809,
+      "webSearchRequests" : 0,
+      "costUSD" : 0.0101346,
+      "contextWindow" : 1000000,
+      "maxOutputTokens" : 128000,
+      "thinkingTokens" : 117,
+      "cacheCreationEphemeral5mInputTokens" : 0,
+      "cacheCreationEphemeral1hInputTokens" : 809,
+      "canonicalModel" : "claude-opus-5-6",
+      "provider" : "firstParty",
+      "costBasis" : "list"
+    }
+  }
+}

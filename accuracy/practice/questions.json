@@ -1,0 +1,61 @@
+[ {
+  "number" : 1,
+  "text" : "Query:\nSELECT * FROM orders WHERE orders.status > 'PAID' AND orders.driver_id <> 2 AND orders.id <= 3\n\ncustomers (id, name):\n1, C\n2, C\n3, C\n4, A\n5, B\n6, B\n\ndrivers (id, name):\n1, E\n2, F\n3, A\n4, A\n\norders (id, customer_id, driver_id, status):\n1, 1, NULL, PAID\n2, 4, 4, PAID\n3, 4, NULL, PAID\n4, 2, 1, PAID\n5, 5, 3, UNPAID\n6, 4, NULL, PAID\n7, 4, NULL, PAID\n8, 5, NULL, PAID\n9, 3, NULL, PAID\n\nRow to explain: orders 8\n",
+  "causes" : [ "orders.driver_id <> 2 [orders 8]", "orders.id <= 3 [orders 8]", "orders.status > 'PAID' [orders 8]" ],
+  "traceRowIsRight" : true,
+  "traceRowSawMissing" : true
+}, {
+  "number" : 2,
+  "text" : "Query:\nSELECT * FROM customers JOIN orders ON orders.customer_id = customers.id JOIN drivers ON drivers.id = orders.driver_id AND drivers.id = customers.id WHERE orders.id <= 3\n\ncustomers (id, name):\n1, D\n2, C\n3, A\n4, C\n5, A\n6, B\n\ndrivers (id, name):\n1, C\n2, E\n3, E\n4, A\n\norders (id, customer_id, driver_id, status):\n1, 4, NULL, UNPAID\n2, 2, 4, UNPAID\n3, 2, 4, UNPAID\n4, 1, 4, PAID\n5, 3, NULL, UNPAID\n6, 2, NULL, PAID\n7, 1, 2, UNPAID\n8, 2, NULL, UNPAID\n9, 6, 4, UNPAID\n\nRow to explain: orders 4\n",
+  "causes" : [ "NO_MATCH drivers [customers 1, orders 4]", "orders.id <= 3 [orders 4]" ],
+  "traceRowIsRight" : true,
+  "traceRowSawMissing" : true
+}, {
+  "number" : 3,
+  "text" : "Query:\nSELECT * FROM customers JOIN orders ON orders.customer_id = customers.id JOIN drivers ON drivers.id = orders.driver_id WHERE orders.status IS NULL\n\ncustomers (id, name):\n1, C\n2, B\n3, B\n4, D\n5, A\n6, B\n\ndrivers (id, name):\n1, A\n2, A\n3, D\n4, E\n\norders (id, customer_id, driver_id, status):\n1, 1, 2, UNPAID\n2, 6, 2, UNPAID\n3, 6, 4, PAID\n4, 4, 4, UNPAID\n5, 4, NULL, UNPAID\n6, 1, 4, PAID\n7, 3, NULL, PAID\n8, 3, 3, PAID\n9, 5, 4, PAID\n\nRow to explain: orders 1\n",
+  "causes" : [ "orders.status IS NULL [orders 1]" ],
+  "traceRowIsRight" : true,
+  "traceRowSawMissing" : true
+}, {
+  "number" : 4,
+  "text" : "Query:\nSELECT * FROM orders WHERE orders.id <= 3 AND orders.status > 'PAID'\n\ncustomers (id, name):\n1, D\n2, C\n3, A\n4, B\n5, B\n6, C\n\ndrivers (id, name):\n1, C\n2, B\n3, C\n4, E\n\norders (id, customer_id, driver_id, status):\n1, 1, NULL, PAID\n2, 6, NULL, UNPAID\n3, 6, NULL, UNPAID\n4, 4, 3, PAID\n5, 1, 3, UNPAID\n6, 2, 2, PAID\n7, 6, 4, PAID\n8, 5, NULL, UNPAID\n9, 5, NULL, PAID\n\nRow to explain: orders 8\n",
+  "causes" : [ "orders.id <= 3 [orders 8]" ],
+  "traceRowIsRight" : true,
+  "traceRowSawMissing" : true
+}, {
+  "number" : 5,
+  "text" : "Query:\nSELECT * FROM customers JOIN drivers ON drivers.name = customers.name JOIN orders ON drivers.id = orders.driver_id WHERE orders.status > 'PAID' AND orders.id <= 3\n\ncustomers (id, name):\n1, B\n2, C\n3, B\n4, D\n5, A\n6, C\n\ndrivers (id, name):\n1, D\n2, C\n3, A\n4, E\n\norders (id, customer_id, driver_id, status):\n1, 3, NULL, PAID\n2, 3, NULL, UNPAID\n3, 5, NULL, PAID\n4, 5, NULL, PAID\n5, 1, NULL, PAID\n6, 1, NULL, UNPAID\n7, 6, NULL, PAID\n8, 2, 4, UNPAID\n9, 6, 2, UNPAID\n\nRow to explain: orders 2\n",
+  "causes" : [ "LINK_EMPTY drivers [orders 2]" ],
+  "traceRowIsRight" : true,
+  "traceRowSawMissing" : true
+}, {
+  "number" : 6,
+  "text" : "Query:\nSELECT * FROM drivers JOIN orders ON drivers.id = orders.driver_id JOIN customers ON orders.customer_id = customers.id\n\ncustomers (id, name):\n1, A\n2, D\n3, C\n4, D\n5, C\n6, D\n\ndrivers (id, name):\n1, B\n2, A\n3, B\n4, B\n\norders (id, customer_id, driver_id, status):\n1, 4, NULL, PAID\n2, 1, 1, UNPAID\n3, 5, NULL, UNPAID\n4, 1, 3, PAID\n5, 5, 1, PAID\n6, 6, 4, PAID\n7, 1, 1, PAID\n8, 5, NULL, PAID\n9, 5, 1, UNPAID\n\nRow to explain: orders 5\n",
+  "causes" : [ ],
+  "traceRowIsRight" : true,
+  "traceRowSawMissing" : false
+}, {
+  "number" : 7,
+  "text" : "Query:\nSELECT * FROM drivers JOIN orders ON drivers.id = orders.driver_id JOIN customers ON orders.customer_id = customers.id WHERE orders.id > 5 AND customers.name <> 'B' AND orders.status <> 'PAID'\n\ncustomers (id, name):\n1, A\n2, D\n3, D\n4, D\n5, A\n6, A\n\ndrivers (id, name):\n1, E\n2, B\n3, E\n4, E\n\norders (id, customer_id, driver_id, status):\n1, 2, 1, UNPAID\n2, 3, 4, UNPAID\n3, 3, NULL, UNPAID\n4, 5, 2, UNPAID\n5, 6, 1, UNPAID\n6, 1, 2, UNPAID\n7, 4, 3, PAID\n8, 2, 2, PAID\n9, 2, 3, UNPAID\n\nRow to explain: customers 5\n",
+  "causes" : [ "orders.id > 5 [orders 4]" ],
+  "traceRowIsRight" : true,
+  "traceRowSawMissing" : true
+}, {
+  "number" : 8,
+  "text" : "Query:\nSELECT * FROM customers JOIN orders ON orders.customer_id = customers.id JOIN drivers ON drivers.id = orders.driver_id WHERE orders.id <= 3 AND orders.id > 5\n\ncustomers (id, name):\n1, A\n2, B\n3, B\n4, C\n5, B\n6, C\n\ndrivers (id, name):\n1, F\n2, A\n3, B\n4, E\n\norders (id, customer_id, driver_id, status):\n1, 4, 1, PAID\n2, 3, 3, UNPAID\n3, 1, NULL, UNPAID\n4, 6, 1, UNPAID\n5, 3, 2, PAID\n6, 6, 3, PAID\n7, 6, 2, UNPAID\n8, 2, NULL, PAID\n9, 6, 3, PAID\n\nRow to explain: customers 1\n",
+  "causes" : [ "LINK_EMPTY drivers [orders 3]", "orders.id > 5 [orders 3]" ],
+  "traceRowIsRight" : true,
+  "traceRowSawMissing" : true
+}, {
+  "number" : 9,
+  "text" : "Query:\nSELECT * FROM customers JOIN orders ON orders.customer_id = customers.id WHERE customers.name = 'A' AND orders.driver_id IS NULL AND customers.id >= 2\n\ncustomers (id, name):\n1, C\n2, C\n3, A\n4, D\n5, A\n6, D\n\ndrivers (id, name):\n1, B\n2, E\n3, A\n4, E\n\norders (id, customer_id, driver_id, status):\n1, 6, 4, UNPAID\n2, 1, 1, PAID\n3, 1, 1, PAID\n4, 5, 2, UNPAID\n5, 1, 2, UNPAID\n6, 6, 2, UNPAID\n7, 6, 2, UNPAID\n8, 3, 4, PAID\n9, 4, 1, UNPAID\n\nRow to explain: orders 5\n",
+  "causes" : [ "customers.id >= 2 [customers 1]", "customers.name = 'A' [customers 1]", "orders.driver_id IS NULL [orders 5]" ],
+  "traceRowIsRight" : true,
+  "traceRowSawMissing" : true
+}, {
+  "number" : 10,
+  "text" : "Query:\nSELECT * FROM orders JOIN drivers ON drivers.id = orders.driver_id WHERE drivers.name IS NOT NULL AND drivers.id < 3 AND orders.customer_id < 4\n\ncustomers (id, name):\n1, A\n2, B\n3, C\n4, C\n5, A\n6, A\n\ndrivers (id, name):\n1, D\n2, B\n3, C\n4, E\n\norders (id, customer_id, driver_id, status):\n1, 3, 2, UNPAID\n2, 3, 3, PAID\n3, 3, 1, PAID\n4, 2, 2, UNPAID\n5, 2, NULL, PAID\n6, 1, NULL, UNPAID\n7, 3, NULL, PAID\n8, 5, NULL, PAID\n9, 2, 3, UNPAID\n\nRow to explain: orders 1\n",
+  "causes" : [ ],
+  "traceRowIsRight" : true,
+  "traceRowSawMissing" : false
+} ]
